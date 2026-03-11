@@ -51,7 +51,7 @@ function Profile() {
       <p className='text-secondary'>@{user.username}</p>
       {user.createdAt && (<p>Joined on {new Intl.DateTimeFormat("en-US", { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(user.createdAt))}</p>)}
       {user.following && (<p>Following: {user.following.length}</p>)}
-      {user.followerCount && (<p>Followers: {user.followerCount}</p>)}
+      {user && (<p>Followers: {user.followerCount}</p>)}
       {user.bio && (<p>Bio: {user.bio}</p>)}
       {user.job && (<p>Job: {user.job}</p>)}
       {user.location && (<p>Location: {user.location}</p>)}
