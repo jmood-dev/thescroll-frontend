@@ -1,0 +1,65 @@
+import './App.css'
+
+import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router'
+import { Container } from 'react-bootstrap'
+
+import axios from 'axios'
+
+import AppNavbar from './components/AppNavbar'
+import LandingPage from './pages/Landing'
+import LoginPage from './pages/Login'
+import RegisterPage from './pages/Register'
+import { useEffect, useState } from 'react'
+
+
+function App() {
+  const [currentUser, setCurrentUser] = useState(null)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    getCurrentUser()
+  }, [])
+
+  async function getCurrentUser() {
+    try {
+      setIsLoading(true)
+      const API_URL = import.meta.env.VITE_API_URL
+      const res = await axios.get(`${API_URL}/users/current-user`)
+      setCurrentUser(res.data.user)
+      setIsLoading(false)
+    } catch (error) {
+      console.log('Something went wrong', error)
+      setIsLoading(false)
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <div>Loading...</div>
+    )
+  }
+
+  return (
+    <BrowserRouter>
+      <AppNavbar currentUser={currentUser} setCurrentUser={setCurrentUser} />
+      <Container>
+        <Routes>
+          {/* <Route path='/' element={<LandingPage currentUser={currentUser} />} /> */}
+          <Route path='/' element={
+            currentUser ? (
+              <LandingPage currentUser={currentUser} />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          } />
+          <Route path='/login' 
+            element={<LoginPage setCurrentUser={setCurrentUser} />} />
+          <Route path='/register' 
+            element={<RegisterPage setCurrentUser={setCurrentUser} />} />
+        </Routes>
+      </Container>
+    </BrowserRouter>
+  )
+}
+
+export default App
