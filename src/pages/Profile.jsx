@@ -8,6 +8,7 @@ import Post from '../components/Post'
 function Profile() {
   const [user, setUser] = useState({})
   const [posts, setPosts] = useState([])
+  const [pinnedPost, setPinnedPost] = useState({})
   const {id} = useParams()
 
   const navigate = useNavigate()
@@ -15,9 +16,23 @@ function Profile() {
   async function fetchUser() {
     const API_URL = import.meta.env.VITE_API_URL
     const res = await axios.get(`${API_URL}/users/${id}`)
-    setUser(res.data.data)
+    const retrievedUser = res.data.data
+    setUser(retrievedUser)
+
     const postsRes = await axios.get(`${API_URL}/posts?author=${id}`)
-    setPosts(postsRes.data.data)
+    let nonPinnedPosts = []
+    if (retrievedUser.pinnedPost) {
+      postsRes.data.data.map(p => {
+        if (p._id == retrievedUser.pinnedPost) {
+          setPinnedPost(p)
+        } else {
+          nonPinnedPosts.push(p)
+        }
+      })
+    } else {
+      nonPinnedPosts = postsRes.data.data
+    }
+    setPosts(nonPinnedPosts)
   }
 
   useEffect(() => {
@@ -34,10 +49,20 @@ function Profile() {
       {user.profileImg && (<Image src={user.profileImg} roundedCircle />)}
       <h1 className="display-4">{user.displayName}</h1>
       <p className='text-secondary'>@{user.username}</p>
+      {user.createdAt && (<p>Joined on {new Intl.DateTimeFormat("en-US", { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(user.createdAt))}</p>)}
+      {user.following && (<p>Following: {user.following.length}</p>)}
+      {user.followerCount && (<p>Followers: {user.followerCount}</p>)}
       {user.bio && (<p>Bio: {user.bio}</p>)}
       {user.job && (<p>Job: {user.job}</p>)}
       {user.location && (<p>Location: {user.location}</p>)}
       {user.link && (<a target="_blank" href={user.link}>{user.link}</a>)}
+      {pinnedPost && pinnedPost.author && (
+        <div>
+          <h3>Pinned Post</h3>
+          <Post post={pinnedPost} />
+          <hr />
+        </div>
+      )}
       {posts.map(p => (
         <Post 
           key={p._id}
