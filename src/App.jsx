@@ -10,6 +10,7 @@ import LandingPage from './pages/Landing'
 import LoginPage from './pages/Login'
 import RegisterPage from './pages/Register'
 import UsersPage from './pages/Users'
+import ProfilePage from './pages/Profile'
 import { useEffect, useState } from 'react'
 
 
@@ -59,6 +60,8 @@ function App() {
             element={<RegisterPage setCurrentUser={setCurrentUser} />} />
           <Route path='/users' 
             element={<UsersPage />} />
+          <Route path='/profile/:id'
+            element={<ProfilePage />} />
         </Routes>
       </Container>
     </BrowserRouter>

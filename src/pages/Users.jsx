@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Form, Button } from 'react-bootstrap'
 
 import axios from 'axios'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 
 function Users() {
   const [users, setUsers] = useState([])
@@ -22,7 +22,7 @@ function Users() {
     <div>
       <h1 className="display-4">Users</h1>
       {users.map(user => (
-        <div>
+        <div key={user._id}>
           <img
             alt=""
             src={user.profileImg}
@@ -31,8 +31,10 @@ function Users() {
             className="d-inline-block align-top"
             style={{ borderRadius: '50%' }}
           />
-          <span>{user.displayName} </span>
-          <span>@{user.username}</span>
+          <Link to={"/profile/" + user._id}>
+            <span>{user.displayName} </span>
+            <span>@{user.username}</span>
+          </Link>
         </div>
       ))}
     </div>
