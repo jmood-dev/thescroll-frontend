@@ -5,7 +5,7 @@ import axios from 'axios'
 import { useNavigate } from 'react-router'
 
 function Login({setCurrentUser}) {
-  const [email, setEmail] = useState('')
+  const [credential, setCredential] = useState('')
   const [password, setPassword] = useState('')
 
   const navigate = useNavigate()
@@ -13,7 +13,7 @@ function Login({setCurrentUser}) {
   async function loginUser() {
     try {
       const API_URL = import.meta.env.VITE_API_URL
-      const res = await axios.post(`${API_URL}/users/signin`, {email, password})
+      const res = await axios.post(`${API_URL}/users/signin`, {email: credential, username: credential, password})
       const { displayName } = res.data.user
       setCurrentUser(res.data.user)
 
@@ -21,8 +21,8 @@ function Login({setCurrentUser}) {
       console.log(res.data)
       alert('Welcome, ' + displayName + '!')
       
-      // Rest
-      setEmail('')
+      // Reset
+      setCredential('')
       setPassword('')
 
       //Naviage to root route
@@ -43,9 +43,9 @@ function Login({setCurrentUser}) {
       <h1 className="display-4">Login</h1>
       <Form>
         <Form.Group className="mb-3">
-          <Form.Label>Email</Form.Label>
-          <Form.Control type="email" placeholder="Enter your email" autoComplete='false'
-            value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Form.Label>Username/Email</Form.Label>
+          <Form.Control type="text" placeholder="Enter username or email" autoComplete='false'
+            value={credential} onChange={(e) => setCredential(e.target.value)} />
         </Form.Group>
 
         <Form.Group className="mb-3">
