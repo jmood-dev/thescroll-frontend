@@ -37,8 +37,9 @@ function AppNavbar({ currentUser, setCurrentUser }) {
           <Nav className="me-auto">
             {currentUser && (
               <>
-                <Nav.Link href="#features">Followers</Nav.Link>
-                <Nav.Link href="#pricing">Following</Nav.Link>
+                <Nav.Link as={NavLink} to='/users'>Users</Nav.Link>
+                <Nav.Link as={NavLink} to='/followers'>Followers</Nav.Link>
+                <Nav.Link as={NavLink} to='/following'>Following</Nav.Link>
               </>
             )}
           </Nav>

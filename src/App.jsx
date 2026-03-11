@@ -9,6 +9,7 @@ import AppNavbar from './components/AppNavbar'
 import LandingPage from './pages/Landing'
 import LoginPage from './pages/Login'
 import RegisterPage from './pages/Register'
+import UsersPage from './pages/Users'
 import { useEffect, useState } from 'react'
 
 
@@ -56,6 +57,8 @@ function App() {
             element={<LoginPage setCurrentUser={setCurrentUser} />} />
           <Route path='/register' 
             element={<RegisterPage setCurrentUser={setCurrentUser} />} />
+          <Route path='/users' 
+            element={<UsersPage />} />
         </Routes>
       </Container>
     </BrowserRouter>
