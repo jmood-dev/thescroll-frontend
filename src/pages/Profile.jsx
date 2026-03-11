@@ -12,18 +12,21 @@ function Profile() {
 
   const navigate = useNavigate()
 
+  async function fetchUser() {
+    const API_URL = import.meta.env.VITE_API_URL
+    const res = await axios.get(`${API_URL}/users/${id}`)
+    setUser(res.data.data)
+    const postsRes = await axios.get(`${API_URL}/posts?author=${id}`)
+    setPosts(postsRes.data.data)
+  }
 
   useEffect(() => {
-    console.log(id)
-    async function fetchUser() {
-      const API_URL = import.meta.env.VITE_API_URL
-      const res = await axios.get(`${API_URL}/users/${id}`)
-      setUser(res.data.data)
-      const postsRes = await axios.get(`${API_URL}/posts?author=${id}`)
-      setPosts(postsRes.data.data)
-    }
     fetchUser()
   }, [])
+
+  useEffect(() => {
+    fetchUser()
+  }, [id])
 
   return (
     <div>

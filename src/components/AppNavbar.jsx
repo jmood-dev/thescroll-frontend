@@ -53,7 +53,7 @@ function AppNavbar({ currentUser, setCurrentUser }) {
               </>
             ) : (
                 <>
-                  <Nav.Link as={NavLink} to='/profile'>
+                  <Nav.Link as={NavLink} to={'/profile/'+currentUser._id}>
                     <img
                       alt=""
                       src={currentUser.profileImg}
