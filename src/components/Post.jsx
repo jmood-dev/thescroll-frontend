@@ -1,7 +1,8 @@
 import axios from 'axios';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button, Card, ListGroup } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
+import { useOnScreen } from '../hooks/useOnScreen';
 
 function Post({post, currentUser, hideActions}) {
   const API_URL = import.meta.env.VITE_API_URL
@@ -10,6 +11,10 @@ function Post({post, currentUser, hideActions}) {
   const [sharedPost, setSharedPost] = useState(null)
   const [currentUserLikes, setCurrentUserLikes] = useState(false)
   const [numLikes, setNumLikes] = useState(0)
+  const [viewRecorded, setViewRecorded] = useState(false)
+
+  const elementRef = useRef(null)
+  const isOnScreen = useOnScreen(elementRef)
 
   const navigate = useNavigate()
 
@@ -26,6 +31,21 @@ function Post({post, currentUser, hideActions}) {
       setCurrentUserLikes(true)
     }
   }, [currentUser])
+
+  useEffect(() => {
+    if (!viewRecorded && isOnScreen) {
+      setViewRecorded(true)
+      recordView()
+    }
+  }, [isOnScreen])
+
+  async function recordView() {
+    try {
+      const res = await axios.post(`${API_URL}/posts/${post._id}/view`)
+    } catch (error) {
+      console.log(error)
+    }
+  }
 
   async function fetchSharedPost() {
     if (post.sharedPost) {
@@ -70,7 +90,7 @@ function Post({post, currentUser, hideActions}) {
   }
 
   return (
-    <Card className="mt-2">
+    <Card className="mt-2" ref={elementRef}>
       <Card.Header as="h5" onClick={navigateToPost}>
         @{author.username} ({author.displayName})
       </Card.Header>
