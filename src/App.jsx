@@ -12,6 +12,7 @@ import RegisterPage from './pages/Register'
 import UsersPage from './pages/Users'
 import ProfilePage from './pages/Profile'
 import AccountPage from './pages/Account'
+import Feed from './pages/Feed'
 import { useEffect, useState } from 'react'
 
 
@@ -54,7 +55,11 @@ function App() {
             ) : (
               <Navigate to="/login" replace />
             )
-          } />
+          } >
+            <Route path='/' element={<Feed type="all" />} />
+            <Route path='/following' element={<Feed type="following" />} />
+            <Route path='/list/:id' element={<Feed type="list" />} />
+          </Route>
           <Route path='/login' 
             element={<LoginPage setCurrentUser={setCurrentUser} />} />
           <Route path='/register' 

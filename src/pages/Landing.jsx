@@ -1,35 +1,41 @@
 import axios from "axios"
 import Post from "../components/Post"
 import { useEffect, useState } from "react"
+import { NavLink, Outlet } from "react-router"
+import { Nav } from "react-bootstrap"
 
 function Landing({currentUser}) {
-  const [posts, setPosts] = useState([])
+  const [lists, setLists] = useState([])
 
   useEffect(() => {
-    fetchPosts()
+    fetchLists()
   }, [])
 
-  async function fetchPosts() {
-    try {
-      const API_URL = import.meta.env.VITE_API_URL
-      const res = await axios.get(`${API_URL}/posts`)
-      setPosts(res.data.data)
-      console.log("fetchPostsComplete")
-    } catch (error) {
-      alert('Could not fetch psots')
-      console.log(error)
-    }
+  async function fetchLists() {
+    const API_URL = import.meta.env.VITE_API_URL
+    const res = await axios.get(`${API_URL}/lists`)
+    console.log("Current User Lists", res.data.data)
+    setLists(res.data.data)
   }
 
   return (
     <div>
+      <Nav className="mt-2" variant="tabs" defaultActiveKey="/">
+        <Nav.Item>
+          <Nav.Link as={NavLink} to="/">All</Nav.Link>
+        </Nav.Item>
+        <Nav.Item>
+          <Nav.Link as={NavLink} to="/following">Following</Nav.Link>
+        </Nav.Item>
+        {lists.map(list => (
+          <Nav.Item>
+            <Nav.Link as={NavLink} to={"/list/" + list._id}>{list.name}</Nav.Link>
+          </Nav.Item>
+        ))}
+        
+      </Nav>
       <h1 className="display-4">Posts</h1>
-      {posts.map(p => (
-        <Post 
-          key={p._id}
-          post={p}
-        />
-      ))}
+      <Outlet currentUser={currentUser} />
     </div>
   )
 }
