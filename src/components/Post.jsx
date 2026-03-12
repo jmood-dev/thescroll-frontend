@@ -3,8 +3,12 @@ import { useEffect, useState } from 'react';
 import { Button, Card, ListGroup } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
 
-function Post({post}) {
+function Post({post, currentUser}) {
+  const API_URL = import.meta.env.VITE_API_URL
+
   const [comments, setComments] = useState([])
+  const [currentUserLikes, setCurrentUserLikes] = useState(false)
+  const [numLikes, setNumLikes] = useState(0)
 
   const navigate = useNavigate()
 
@@ -12,15 +16,30 @@ function Post({post}) {
 
   useEffect(() => {
     fetchComments()
+    setNumLikes(post.likes.length)
   }, [])
+
+  useEffect(() => {
+    if (currentUser && post.likes.some(l => l._id == currentUser._id)) {
+      setCurrentUserLikes(true)
+    }
+  }, [currentUser])
 
   async function fetchComments() {
     try {
-      const API_URL = import.meta.env.VITE_API_URL
       const res = await axios.get(`${API_URL}/posts/${post._id}/comments`)
       setComments(res.data.data)
     } catch (error) {
-      alert('Could not fetch comments')
+      console.log(error)
+    }
+  }
+
+  async function likePost() {
+    try {
+      const res = await axios.post(`${API_URL}/posts/${post._id}/like`, {action: "toggle"})
+      setNumLikes(currentUserLikes ? numLikes - 1 : numLikes + 1)
+      setCurrentUserLikes(!currentUserLikes)
+    } catch (error) {
       console.log(error)
     }
   }
@@ -39,8 +58,10 @@ function Post({post}) {
         <Card.Text>
           {post.text}
         </Card.Text>
-        <Button variant="primary me-2">Like👍</Button>
-        Number of likes: {post.likes.length}
+        <Button variant="secondary me-2">💬 ({post.commentCount})</Button>
+        <Button variant="secondary me-2">🔁 ({post.shareCount})</Button>
+        <Button variant={currentUserLikes ? "primary me-2" : "secondary me-2"} onClick={likePost}>👍 ({numLikes})</Button>
+        <Button disabled variant="light me-2">👁️ ({post.viewCount})</Button>
         <ListGroup variant="flush">
           <p className='lead mt-2 mb-0'>Comments</p>
           {comments.map(c => (

@@ -36,7 +36,7 @@ function Landing({currentUser}) {
         
       </Nav>
       <h1 className="display-4">Posts</h1>
-      <Outlet currentUser={currentUser} />
+      <Outlet />
     </div>
   )
 }

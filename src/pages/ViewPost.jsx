@@ -4,7 +4,7 @@ import axios from 'axios'
 import { useNavigate, useParams } from 'react-router'
 import Post from '../components/Post'
 
-function ViewPost() {
+function ViewPost({currentUser}) {
   const [post, setPost] = useState(null)
   const {id} = useParams()
 
@@ -28,6 +28,7 @@ function ViewPost() {
       {post && (
         <Post
           post={post}
+          currentUser={currentUser}
         />
       )}
     </>

@@ -39,6 +39,7 @@ function Feed({currentUser, type}) {
         <Post 
           key={p._id}
           post={p}
+          currentUser={currentUser}
         />
       ))}
     </div>

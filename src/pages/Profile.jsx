@@ -5,7 +5,7 @@ import axios from 'axios'
 import { Link, useNavigate, useParams } from 'react-router'
 import Post from '../components/Post'
 
-function Profile() {
+function Profile({currentUser}) {
   const [user, setUser] = useState({})
   const [posts, setPosts] = useState([])
   const [pinnedPost, setPinnedPost] = useState({})
@@ -59,7 +59,9 @@ function Profile() {
       {pinnedPost && pinnedPost.author && (
         <div>
           <h3>Pinned Post</h3>
-          <Post post={pinnedPost} />
+          <Post post={pinnedPost} 
+            currentUser={currentUser} 
+          />
           <hr />
         </div>
       )}
@@ -67,6 +69,7 @@ function Profile() {
         <Post 
           key={p._id}
           post={p}
+          currentUser={currentUser} 
         />
       ))}
     </div>

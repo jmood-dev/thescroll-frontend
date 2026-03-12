@@ -58,9 +58,9 @@ function App() {
               <Navigate to="/login" replace />
             )
           } >
-            <Route path='/' element={<Feed type="all" />} />
-            <Route path='/following' element={<Feed type="following" />} />
-            <Route path='/list/:id' element={<Feed type="list" />} />
+            <Route path='/' element={<Feed type="all" currentUser={currentUser} />} />
+            <Route path='/following' element={<Feed type="following" currentUser={currentUser} />} />
+            <Route path='/list/:id' element={<Feed type="list" currentUser={currentUser} />} />
           </Route>
           <Route path='/login' 
             element={<LoginPage setCurrentUser={setCurrentUser} />} />
@@ -69,13 +69,13 @@ function App() {
           <Route path='/users' 
             element={<UsersPage />} />
           <Route path='/profile/:id'
-            element={<ProfilePage />} />
+            element={<ProfilePage currentUser={currentUser} />} />
           <Route path='/account' 
             element={<AccountPage setCurrentUser={setCurrentUser} currentUser={currentUser} />} />
           <Route path='/createpost'
             element={<CreatePost />} />
           <Route path='/post/:id'
-            element={<ViewPost />} />
+            element={<ViewPost currentUser={currentUser} />} />
         </Routes>
       </Container>
     </BrowserRouter>
