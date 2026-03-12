@@ -17,6 +17,7 @@ function CreatePost() {
     const API_URL = import.meta.env.VITE_API_URL
     try {
       const res = await axios.post(`${API_URL}/posts`, {text})
+      navigate("/post/" + res.data.data)
     } catch (error) {
       console.log('Something went wrong', error)
     }
