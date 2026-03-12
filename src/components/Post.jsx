@@ -1,11 +1,13 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { Button, Card, ListGroup } from 'react-bootstrap';
+import { useNavigate } from 'react-router';
 
 function Post({post}) {
   const [comments, setComments] = useState([])
 
-  console.log(post)
+  const navigate = useNavigate()
+
   const {author} = post
 
   useEffect(() => {
@@ -23,9 +25,13 @@ function Post({post}) {
     }
   }
 
+  function navigateToPost() {
+    navigate("/post/" + post._id)
+  }
+
   return (
     <Card className="mt-2">
-      <Card.Header as="h5">
+      <Card.Header as="h5" onClick={navigateToPost}>
         @{author.username} ({author.displayName})
       </Card.Header>
       <Card.Body>

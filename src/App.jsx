@@ -14,6 +14,7 @@ import ProfilePage from './pages/Profile'
 import AccountPage from './pages/Account'
 import Feed from './pages/Feed'
 import CreatePost from './pages/CreatePost'
+import ViewPost from './pages/ViewPost'
 import { useEffect, useState } from 'react'
 
 
@@ -73,6 +74,8 @@ function App() {
             element={<AccountPage setCurrentUser={setCurrentUser} currentUser={currentUser} />} />
           <Route path='/createpost'
             element={<CreatePost />} />
+          <Route path='/post/:id'
+            element={<ViewPost />} />
         </Routes>
       </Container>
     </BrowserRouter>
