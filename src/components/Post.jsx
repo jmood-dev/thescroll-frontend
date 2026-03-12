@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Button, Card, ListGroup } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
 
-function Post({post, currentUser}) {
+function Post({post, currentUser, hideActions}) {
   const API_URL = import.meta.env.VITE_API_URL
 
   const [comments, setComments] = useState([])
@@ -44,6 +44,14 @@ function Post({post, currentUser}) {
     }
   }
 
+  async function startComment() {
+    navigate("createpost?parentPost=" + post._id)
+  }
+
+  async function startShare() {
+    navigate("createpost?sharedPost=" + post._id)
+  }
+
   function navigateToPost() {
     navigate("/post/" + post._id)
   }
@@ -58,10 +66,14 @@ function Post({post, currentUser}) {
         <Card.Text>
           {post.text}
         </Card.Text>
-        <Button variant="secondary me-2">💬 ({post.commentCount})</Button>
-        <Button variant="secondary me-2">🔁 ({post.shareCount})</Button>
-        <Button variant={currentUserLikes ? "primary me-2" : "secondary me-2"} onClick={likePost}>👍 ({numLikes})</Button>
-        <Button disabled variant="light me-2">👁️ ({post.viewCount})</Button>
+        {!hideActions && (
+          <>
+            <Button variant="secondary me-2" onClick={startComment}>💬 ({post.commentCount})</Button>
+            <Button variant="secondary me-2" onClick={startShare}>🔁 ({post.shareCount})</Button>
+            <Button variant={currentUserLikes ? "primary me-2" : "secondary me-2"} onClick={likePost}>👍 ({numLikes})</Button>
+          <Button disabled variant="light me-2">👁️ ({post.viewCount})</Button>
+          </>
+        )}
         <ListGroup variant="flush">
           <p className='lead mt-2 mb-0'>Comments</p>
           {comments.map(c => (
