@@ -20,14 +20,24 @@ function Feed({currentUser, type}) {
     try {
       const API_URL = import.meta.env.VITE_API_URL
       let res
+      let posts = []
       if (type == "all") {
-        res = await axios.get(`${API_URL}/posts`)
+        res = await axios.get(`${API_URL}/posts?type=MainPost`)
+        posts.push(...res.data.data)
+        res = await axios.get(`${API_URL}/posts?type=Share`)
+        posts.push(...res.data.data)
       } else if (type == "following") {
-        res = await axios.get(`${API_URL}/posts?following=true`)
+        res = await axios.get(`${API_URL}/posts?type=MainPost&following=true`)
+        posts.push(...res.data.data)
+        res = await axios.get(`${API_URL}/posts?type=Share&following=true`)
+        posts.push(...res.data.data)
       } else if (type == "list") {
-        res = await axios.get(`${API_URL}/posts?list=` + listId)
+        res = await axios.get(`${API_URL}/posts?type=MainPost&list=` + listId)
+        posts.push(...res.data.data)
+        res = await axios.get(`${API_URL}/posts?type=Share&list=` + listId)
+        posts.push(...res.data.data)
       } 
-      setPosts(res.data.data)
+      setPosts(posts)
     } catch (error) {
       console.log(error)
     }
