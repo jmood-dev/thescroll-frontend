@@ -75,10 +75,11 @@ function Post({post, currentUser, hideActions}) {
           </>
         )}
         <ListGroup variant="flush">
-          <p className='lead mt-2 mb-0'>Comments</p>
+          {comments.length > 0 && (<p className='lead mt-2 mb-0'>Comments</p>)}
           {comments.map(c => (
             <ListGroup.Item key={c._id}>
-              @{c.author.username}: {c.text}
+              <Post post={c}
+                currentUser={currentUser} />
             </ListGroup.Item>
           ))}
           
