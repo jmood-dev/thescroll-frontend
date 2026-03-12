@@ -13,6 +13,7 @@ import UsersPage from './pages/Users'
 import ProfilePage from './pages/Profile'
 import AccountPage from './pages/Account'
 import Feed from './pages/Feed'
+import CreatePost from './pages/CreatePost'
 import { useEffect, useState } from 'react'
 
 
@@ -70,6 +71,8 @@ function App() {
             element={<ProfilePage />} />
           <Route path='/account' 
             element={<AccountPage setCurrentUser={setCurrentUser} currentUser={currentUser} />} />
+          <Route path='/createpost'
+            element={<CreatePost />} />
         </Routes>
       </Container>
     </BrowserRouter>

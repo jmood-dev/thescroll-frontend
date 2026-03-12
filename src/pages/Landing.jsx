@@ -2,7 +2,7 @@ import axios from "axios"
 import Post from "../components/Post"
 import { useEffect, useState } from "react"
 import { NavLink, Outlet } from "react-router"
-import { Nav } from "react-bootstrap"
+import { Button, Nav } from "react-bootstrap"
 
 function Landing({currentUser}) {
   const [lists, setLists] = useState([])
@@ -20,6 +20,7 @@ function Landing({currentUser}) {
 
   return (
     <div>
+      <Button className="mt-2" variant="primary" as={NavLink} to="createpost">Create Post</Button>
       <Nav className="mt-2" variant="tabs" defaultActiveKey="/">
         <Nav.Item>
           <Nav.Link as={NavLink} to="/">All</Nav.Link>
