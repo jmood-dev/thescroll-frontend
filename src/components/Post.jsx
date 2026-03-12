@@ -7,6 +7,7 @@ function Post({post, currentUser, hideActions}) {
   const API_URL = import.meta.env.VITE_API_URL
 
   const [comments, setComments] = useState([])
+  const [sharedPost, setSharedPost] = useState(null)
   const [currentUserLikes, setCurrentUserLikes] = useState(false)
   const [numLikes, setNumLikes] = useState(0)
 
@@ -16,6 +17,7 @@ function Post({post, currentUser, hideActions}) {
 
   useEffect(() => {
     fetchComments()
+    fetchSharedPost()
     setNumLikes(post.likes.length)
   }, [])
 
@@ -24,6 +26,17 @@ function Post({post, currentUser, hideActions}) {
       setCurrentUserLikes(true)
     }
   }, [currentUser])
+
+  async function fetchSharedPost() {
+    if (post.sharedPost) {
+      try {
+        const res = await axios.get(`${API_URL}/posts/${post.sharedPost}`)
+        setSharedPost(res.data.data)
+      } catch (error) {
+        console.log(error)
+      }
+    }
+  }
 
   async function fetchComments() {
     try {
@@ -62,10 +75,16 @@ function Post({post, currentUser, hideActions}) {
         @{author.username} ({author.displayName})
       </Card.Header>
       <Card.Body>
-        {/* <Card.Title>Special title treatment</Card.Title> */}
-        <Card.Text>
-          {post.text}
-        </Card.Text>
+        {post.text && (
+          <Card.Text>
+            {post.text}
+          </Card.Text>
+        )}
+        {sharedPost && (
+          <Card.Body>
+            <Post post={sharedPost} currentUser={currentUser} />
+          </Card.Body>
+        )}
         {!hideActions && (
           <>
             <Button variant="secondary me-2" onClick={startComment}>💬 ({post.commentCount})</Button>
@@ -82,9 +101,7 @@ function Post({post, currentUser, hideActions}) {
                 currentUser={currentUser} />
             </ListGroup.Item>
           ))}
-          
         </ListGroup>
-        
       </Card.Body>
     </Card>
   );
