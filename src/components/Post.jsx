@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, Card, ListGroup } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
 import { useOnScreen } from '../hooks/useOnScreen';
+import User from './User';
 
 function Post({post, currentUser, hideActions, location}) {
   const API_URL = import.meta.env.VITE_API_URL
@@ -113,8 +114,10 @@ function Post({post, currentUser, hideActions, location}) {
     }
   }
 
-  function navigateToPost() {
-    navigate("/post/" + post._id)
+  function navigateToPost(e) {
+    if (e.target.tagName == "H5") {
+      navigate("/post/" + post._id)
+    }
   }
 
   return (
@@ -122,7 +125,7 @@ function Post({post, currentUser, hideActions, location}) {
       {!isHidden && (
         <Card className="mt-2" ref={elementRef}>
           <Card.Header as="h5" onClick={navigateToPost}>
-            @{author.username} ({author.displayName})
+            <User user={author} />
           </Card.Header>
           <Card.Body>
             {post.text && (
