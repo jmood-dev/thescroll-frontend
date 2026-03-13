@@ -70,7 +70,7 @@ function Profile({currentUser}) {
       {pinnedPost && pinnedPost.author && (
         <div>
           <span style={{display: "flex"}}>
-            <span><Button className='mt-2 me-3' variant="warning" onClick={() => pinPost(pinnedPost)}>📍</Button></span>
+            {user && currentUser && user._id == currentUser._id && (<span><Button className='mt-2 me-3' variant="warning" onClick={() => pinPost(pinnedPost)}>📍</Button></span>)}
             <span style={{flexGrow: "1"}}>
               <h3>Pinned Post</h3>
               <Post post={pinnedPost} 
@@ -83,7 +83,7 @@ function Profile({currentUser}) {
       )}
       {posts.map(p => (
         <span style={{display: "flex"}}>
-          <span><Button className='mt-2 me-3' variant="info" onClick={() => pinPost(p)}>📍</Button></span>
+          {user && currentUser && user._id == currentUser._id && (<span><Button className='mt-2 me-3' variant="info" onClick={() => pinPost(p)}>📍</Button></span>)}
           <span style={{flexGrow: "1"}}>
             <Post
               key={p._id}
