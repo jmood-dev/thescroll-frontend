@@ -70,7 +70,7 @@ function App() {
           <Route path='/users' 
             element={<UsersPage />} />
           <Route path='/profile/:id'
-            element={<ProfilePage currentUser={currentUser} />} />
+            element={<ProfilePage currentUser={currentUser} setCurrentUser={setCurrentUser} />} />
           <Route path='/account' 
             element={<AccountPage setCurrentUser={setCurrentUser} currentUser={currentUser} />} />
           <Route path='/createpost'

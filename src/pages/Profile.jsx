@@ -5,12 +5,13 @@ import axios from 'axios'
 import { Link, useNavigate, useParams } from 'react-router'
 import Post from '../components/Post'
 
-function Profile({currentUser}) {
+function Profile({currentUser, setCurrentUser}) {
   const API_URL = import.meta.env.VITE_API_URL
 
   const [user, setUser] = useState({})
   const [posts, setPosts] = useState([])
   const [pinnedPost, setPinnedPost] = useState({})
+  const [isFollowing, setIsFollowing] = useState(false)
   const {id} = useParams()
 
   const navigate = useNavigate()
@@ -19,6 +20,9 @@ function Profile({currentUser}) {
     const res = await axios.get(`${API_URL}/users/${id}`)
     const retrievedUser = res.data.data
     setUser(retrievedUser)
+    if (currentUser.following.includes(retrievedUser._id)) {
+      setIsFollowing(true)
+    }
 
     const postsRes = await axios.get(`${API_URL}/posts?author=${id}`)
     let nonPinnedPosts = []
@@ -46,6 +50,31 @@ function Profile({currentUser}) {
     }
   }
 
+  async function follow() {
+    if (!isFollowing) {
+      setIsFollowing(!isFollowing)
+      try {
+        const res = await axios.patch(`${API_URL}/users/${currentUser._id}/follow/${id}`, {})
+        let newCurrentUser = JSON.parse(JSON.stringify(currentUser))
+        newCurrentUser.following.push(id)
+        setCurrentUser(newCurrentUser)
+      } catch (error) {
+        console.log("Unable to follow user", error)
+      }
+    } else {
+      setIsFollowing(!isFollowing)
+      try {
+        const res = await axios.patch(`${API_URL}/users/${currentUser._id}/follow/${id}`, {unfollow: "true"})
+        let newCurrentUser = JSON.parse(JSON.stringify(currentUser))
+        newCurrentUser.following = currentUser.following.filter(f => f != id)
+        setCurrentUser(newCurrentUser)
+      } catch (error) {
+        console.log("Unable to unfollow user", error)
+      }
+    }
+    
+  }
+
   useEffect(() => {
     fetchUser()
   }, [])
@@ -67,6 +96,11 @@ function Profile({currentUser}) {
       {user.job && (<p>Job: {user.job}</p>)}
       {user.location && (<p>Location: {user.location}</p>)}
       {user.link && (<a target="_blank" href={user.link}>{user.link}</a>)}
+      {user && currentUser && user._id != currentUser._id && (
+        <div>
+          <Button className='mt-2 me-3' variant={isFollowing ? "primary" : "secondary"} onClick={follow}>{isFollowing ? "Following" : "Follow"}</Button>
+        </div>
+      )}
       {pinnedPost && pinnedPost.author && (
         <div>
           <span style={{display: "flex"}}>
