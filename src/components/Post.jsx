@@ -79,11 +79,11 @@ function Post({post, currentUser, hideActions}) {
   }
 
   async function startComment() {
-    navigate("createpost?parentPost=" + post._id)
+    navigate("/createpost?parentPost=" + post._id)
   }
 
   async function startShare() {
-    navigate("createpost?sharedPost=" + post._id)
+    navigate("/createpost?sharedPost=" + post._id)
   }
 
   async function startDelete() {
