@@ -4,7 +4,7 @@ import { Button, Card, ListGroup } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
 import { useOnScreen } from '../hooks/useOnScreen';
 
-function Post({post, currentUser, hideActions}) {
+function Post({post, currentUser, hideActions, location}) {
   const API_URL = import.meta.env.VITE_API_URL
 
   const [comments, setComments] = useState([])
@@ -12,7 +12,8 @@ function Post({post, currentUser, hideActions}) {
   const [currentUserLikes, setCurrentUserLikes] = useState(false)
   const [numLikes, setNumLikes] = useState(0)
   const [viewRecorded, setViewRecorded] = useState(false)
-  const [isDeleted, setIsDeleted] = useState(false)
+  const [isSaved, setIsSaved] = useState(false)
+  const [isHidden, setIsHidden] = useState(false)
 
   const elementRef = useRef(null)
   const isOnScreen = useOnScreen(elementRef)
@@ -22,15 +23,21 @@ function Post({post, currentUser, hideActions}) {
   const {author} = post
 
   useEffect(() => {
+    setIsHidden(false)
     fetchComments()
     fetchSharedPost()
     setNumLikes(post.likes.length)
   }, [])
 
   useEffect(() => {
+    setIsHidden(false)
+  }, [location])
+
+  useEffect(() => {
     if (currentUser && post.likes.some(l => l._id == currentUser._id)) {
       setCurrentUserLikes(true)
     }
+    setIsSaved(currentUser.savedPosts.includes(post._id))
   }, [currentUser])
 
   useEffect(() => {
@@ -91,10 +98,18 @@ function Post({post, currentUser, hideActions}) {
     if (answer) {
       try {
         const res = await axios.delete(`${API_URL}/posts/${post._id}`)
-        setIsDeleted(true)
+        setIsHidden(true)
       } catch (error) {
         console.log("Couldn't delete post", error)
       }
+    }
+  }
+
+  async function savePost() {
+    setIsSaved(!isSaved)
+    const res = await axios.patch(`${API_URL}/users/${currentUser._id}/savepost/${post._id}`, {action: "toggle"})
+    if (location == "saved") {
+      setIsHidden(true)
     }
   }
 
@@ -104,7 +119,7 @@ function Post({post, currentUser, hideActions}) {
 
   return (
     <>
-      {!isDeleted && (
+      {!isHidden && (
         <Card className="mt-2" ref={elementRef}>
           <Card.Header as="h5" onClick={navigateToPost}>
             @{author.username} ({author.displayName})
@@ -129,6 +144,7 @@ function Post({post, currentUser, hideActions}) {
                 {author._id == currentUser._id && (
                   <Button variant="danger me-2" onClick={startDelete}>🗑️</Button>
                 )}
+                <Button variant={isSaved ? "primary me-2" : "secondary me-2"} onClick={savePost}>💾</Button>
               </>
             )}
             <ListGroup variant="flush">

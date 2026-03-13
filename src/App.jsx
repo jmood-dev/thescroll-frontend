@@ -61,6 +61,7 @@ function App() {
             <Route path='/' element={<Feed type="all" currentUser={currentUser} />} />
             <Route path='/following' element={<Feed type="following" currentUser={currentUser} />} />
             <Route path='/list/:id' element={<Feed type="list" currentUser={currentUser} />} />
+            <Route path='/saved' element={<Feed type="saved" currentUser={currentUser} />} />
           </Route>
           <Route path='/login' 
             element={<LoginPage setCurrentUser={setCurrentUser} />} />

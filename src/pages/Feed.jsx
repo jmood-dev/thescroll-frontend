@@ -36,7 +36,10 @@ function Feed({currentUser, type}) {
         posts.push(...res.data.data)
         res = await axios.get(`${API_URL}/posts?type=Share&list=` + listId)
         posts.push(...res.data.data)
-      } 
+      } else if (type == "saved") {
+        res = await axios.get(`${API_URL}/users/${currentUser._id}/savedposts`)
+        posts.push(...res.data.data)
+      }
       setPosts(posts)
     } catch (error) {
       console.log(error)
@@ -50,6 +53,7 @@ function Feed({currentUser, type}) {
           key={p._id}
           post={p}
           currentUser={currentUser}
+          location={type}
         />
       ))}
     </div>

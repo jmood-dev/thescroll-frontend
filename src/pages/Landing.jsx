@@ -33,6 +33,9 @@ function Landing({currentUser}) {
             <Nav.Link as={NavLink} to={"/list/" + list._id}>{list.name}</Nav.Link>
           </Nav.Item>
         ))}
+        <Nav.Item>
+          <Nav.Link as={NavLink} to="/saved">Saved</Nav.Link>
+        </Nav.Item>
         
       </Nav>
       <h1 className="display-4">Posts</h1>
