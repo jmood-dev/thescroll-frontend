@@ -6,6 +6,8 @@ import { Link, useNavigate, useParams } from 'react-router'
 import Post from '../components/Post'
 
 function Profile({currentUser}) {
+  const API_URL = import.meta.env.VITE_API_URL
+
   const [user, setUser] = useState({})
   const [posts, setPosts] = useState([])
   const [pinnedPost, setPinnedPost] = useState({})
@@ -14,7 +16,6 @@ function Profile({currentUser}) {
   const navigate = useNavigate()
 
   async function fetchUser() {
-    const API_URL = import.meta.env.VITE_API_URL
     const res = await axios.get(`${API_URL}/users/${id}`)
     const retrievedUser = res.data.data
     setUser(retrievedUser)
@@ -31,8 +32,18 @@ function Profile({currentUser}) {
       })
     } else {
       nonPinnedPosts = postsRes.data.data
+      setPinnedPost(null)
     }
     setPosts(nonPinnedPosts)
+  }
+
+  async function pinPost(post) {
+    try {
+      const res = await axios.patch(`${API_URL}/users/${id}/pinpost/${post._id}`, {action: "toggle"})
+      fetchUser()
+    } catch (error) {
+      console.log("Unable to pin post", error)
+    }
   }
 
   useEffect(() => {
@@ -58,19 +69,29 @@ function Profile({currentUser}) {
       {user.link && (<a target="_blank" href={user.link}>{user.link}</a>)}
       {pinnedPost && pinnedPost.author && (
         <div>
-          <h3>Pinned Post</h3>
-          <Post post={pinnedPost} 
-            currentUser={currentUser} 
-          />
+          <span style={{display: "flex"}}>
+            <span><Button className='mt-2 me-3' variant="warning" onClick={() => pinPost(pinnedPost)}>📍</Button></span>
+            <span style={{flexGrow: "1"}}>
+              <h3>Pinned Post</h3>
+              <Post post={pinnedPost} 
+                currentUser={currentUser} 
+              />
+            </span>
+          </span>
           <hr />
         </div>
       )}
       {posts.map(p => (
-        <Post 
-          key={p._id}
-          post={p}
-          currentUser={currentUser} 
-        />
+        <span style={{display: "flex"}}>
+          <span><Button className='mt-2 me-3' variant="info" onClick={() => pinPost(p)}>📍</Button></span>
+          <span style={{flexGrow: "1"}}>
+            <Post
+              key={p._id}
+              post={p}
+              currentUser={currentUser} 
+            />
+          </span>
+        </span>
       ))}
     </div>
   )
