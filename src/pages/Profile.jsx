@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Form, Button, Image } from 'react-bootstrap'
+import { Form, Button, Image, DropdownButton, Dropdown } from 'react-bootstrap'
 
 import axios from 'axios'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -11,6 +11,8 @@ function Profile({currentUser, setCurrentUser}) {
   const [user, setUser] = useState({})
   const [posts, setPosts] = useState([])
   const [pinnedPost, setPinnedPost] = useState({})
+  const [lists, setLists] = useState([])
+  const [isUserInList, setIsUserInList] = useState(false)
   const [isFollowing, setIsFollowing] = useState(false)
   const {id} = useParams()
 
@@ -39,6 +41,22 @@ function Profile({currentUser, setCurrentUser}) {
       setPinnedPost(null)
     }
     setPosts(nonPinnedPosts)
+
+    const listsRes = await axios.get(`${API_URL}/lists`)
+    const newLists = listsRes.data.data
+    newLists.map(list => {
+      let hasUser = false
+      for (let member of list.members) {
+        if (member._id == retrievedUser._id) {
+          hasUser = true
+        }
+      }
+      list.hasUser = hasUser
+      if (hasUser) {
+        setIsUserInList(true)
+      }
+    })
+    setLists(newLists)
   }
 
   async function pinPost(post) {
@@ -72,7 +90,36 @@ function Profile({currentUser, setCurrentUser}) {
         console.log("Unable to unfollow user", error)
       }
     }
-    
+  }
+
+  async function selectList(listId, hasUser) {
+    try {
+      const res = await axios.post(`${API_URL}/lists/${listId}/members`, {action: "toggle", member: id})
+      const newLists = JSON.parse(JSON.stringify(lists))
+      let newHasUser = false
+      newLists.map(list => {
+        if (list._id == listId) {
+          if (hasUser) {
+            list.members = list.members.filter(member => member._id != id)
+            list.hasUser = false
+          } else {
+            list.members.push(user)
+            list.hasUser = true
+            newHasUser = true
+          }
+        } else {
+          for (let member of list.members) {
+            if (member._id == id) {
+              newHasUser = true
+            }
+          }
+        }
+      })
+      setIsUserInList(newHasUser)
+      setLists(newLists)
+    } catch (error) {
+      console.log("Unable to toggle user in list", error)
+    }
   }
 
   useEffect(() => {
@@ -99,6 +146,11 @@ function Profile({currentUser, setCurrentUser}) {
       {user && currentUser && user._id != currentUser._id && (
         <div>
           <Button className='mt-2 me-3' variant={isFollowing ? "primary" : "secondary"} onClick={follow}>{isFollowing ? "Following" : "Follow"}</Button>
+          <DropdownButton className='mt-2 me-3' variant={isUserInList ? "primary" : "secondary"} id="dropdown-item-button" title="Choose Lists...">
+            {lists.map(list => (
+              <Dropdown.Item as="button" onClick={() => selectList(list._id, list.hasUser)}>{list.hasUser ? "✔ " : ""}{list.name}</Dropdown.Item>
+            ))}
+          </DropdownButton>
         </div>
       )}
       {pinnedPost && pinnedPost.author && (

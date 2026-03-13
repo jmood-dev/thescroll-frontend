@@ -39,7 +39,7 @@ function AppNavbar({ currentUser, setCurrentUser }) {
               <>
                 <Nav.Link as={NavLink} to='/users'>Users</Nav.Link>
                 <Nav.Link as={NavLink} to='/followers'>Followers</Nav.Link>
-                <Nav.Link as={NavLink} to='/following'>Following</Nav.Link>
+                <Nav.Link as={NavLink} to='/lists'>Lists</Nav.Link>
               </>
             )}
           </Nav>

@@ -15,6 +15,9 @@ import AccountPage from './pages/Account'
 import Feed from './pages/Feed'
 import CreatePost from './pages/CreatePost'
 import ViewPost from './pages/ViewPost'
+import ListsPage from './pages/Lists'
+import CreateList from './pages/CreateList'
+import EditList from './pages/EditList'
 import { useEffect, useState } from 'react'
 
 
@@ -69,6 +72,12 @@ function App() {
             element={<RegisterPage setCurrentUser={setCurrentUser} />} />
           <Route path='/users' 
             element={<UsersPage />} />
+          <Route path='/lists' 
+            element={<ListsPage />} />
+          <Route path='/createlist' 
+            element={<CreateList />} />
+          <Route path='/editlist/:id' 
+            element={<EditList />} />
           <Route path='/profile/:id'
             element={<ProfilePage currentUser={currentUser} setCurrentUser={setCurrentUser} />} />
           <Route path='/account' 
