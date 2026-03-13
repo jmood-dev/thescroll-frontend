@@ -12,6 +12,7 @@ function Post({post, currentUser, hideActions}) {
   const [currentUserLikes, setCurrentUserLikes] = useState(false)
   const [numLikes, setNumLikes] = useState(0)
   const [viewRecorded, setViewRecorded] = useState(false)
+  const [isDeleted, setIsDeleted] = useState(false)
 
   const elementRef = useRef(null)
   const isOnScreen = useOnScreen(elementRef)
@@ -85,45 +86,64 @@ function Post({post, currentUser, hideActions}) {
     navigate("createpost?sharedPost=" + post._id)
   }
 
+  async function startDelete() {
+    const answer = confirm("Are you sure you want to delete this post?")
+    if (answer) {
+      try {
+        const res = await axios.delete(`${API_URL}/posts/${post._id}`)
+        setIsDeleted(true)
+      } catch (error) {
+        console.log("Couldn't delete post", error)
+      }
+    }
+  }
+
   function navigateToPost() {
     navigate("/post/" + post._id)
   }
 
   return (
-    <Card className="mt-2" ref={elementRef}>
-      <Card.Header as="h5" onClick={navigateToPost}>
-        @{author.username} ({author.displayName})
-      </Card.Header>
-      <Card.Body>
-        {post.text && (
-          <Card.Text>
-            {post.text}
-          </Card.Text>
-        )}
-        {sharedPost && (
+    <>
+      {!isDeleted && (
+        <Card className="mt-2" ref={elementRef}>
+          <Card.Header as="h5" onClick={navigateToPost}>
+            @{author.username} ({author.displayName})
+          </Card.Header>
           <Card.Body>
-            <Post post={sharedPost} currentUser={currentUser} />
+            {post.text && (
+              <Card.Text>
+                {post.text}
+              </Card.Text>
+            )}
+            {sharedPost && (
+              <Card.Body>
+                <Post post={sharedPost} currentUser={currentUser} />
+              </Card.Body>
+            )}
+            {!hideActions && (
+              <>
+                <Button variant="secondary me-2" onClick={startComment}>💬 ({post.commentCount})</Button>
+                <Button variant="secondary me-2" onClick={startShare}>🔁 ({post.shareCount})</Button>
+                <Button variant={currentUserLikes ? "primary me-2" : "secondary me-2"} onClick={likePost}>👍 ({numLikes})</Button>
+                <Button disabled variant="light me-2">👁️ ({post.viewCount})</Button>
+                {author._id == currentUser._id && (
+                  <Button variant="danger me-2" onClick={startDelete}>🗑️</Button>
+                )}
+              </>
+            )}
+            <ListGroup variant="flush">
+              {comments.length > 0 && (<p className='lead mt-2 mb-0'>Comments</p>)}
+              {comments.map(c => (
+                <ListGroup.Item key={c._id}>
+                  <Post post={c}
+                    currentUser={currentUser} />
+                </ListGroup.Item>
+              ))}
+            </ListGroup>
           </Card.Body>
-        )}
-        {!hideActions && (
-          <>
-            <Button variant="secondary me-2" onClick={startComment}>💬 ({post.commentCount})</Button>
-            <Button variant="secondary me-2" onClick={startShare}>🔁 ({post.shareCount})</Button>
-            <Button variant={currentUserLikes ? "primary me-2" : "secondary me-2"} onClick={likePost}>👍 ({numLikes})</Button>
-          <Button disabled variant="light me-2">👁️ ({post.viewCount})</Button>
-          </>
-        )}
-        <ListGroup variant="flush">
-          {comments.length > 0 && (<p className='lead mt-2 mb-0'>Comments</p>)}
-          {comments.map(c => (
-            <ListGroup.Item key={c._id}>
-              <Post post={c}
-                currentUser={currentUser} />
-            </ListGroup.Item>
-          ))}
-        </ListGroup>
-      </Card.Body>
-    </Card>
+        </Card>
+      )}
+    </>
   );
 }
 
