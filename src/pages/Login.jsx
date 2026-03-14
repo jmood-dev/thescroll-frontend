@@ -17,10 +17,6 @@ function Login({setCurrentUser}) {
       const { displayName } = res.data.user
       setCurrentUser(res.data.user)
 
-      //Alert
-      console.log(res.data)
-      alert('Welcome, ' + displayName + '!')
-      
       // Reset
       setCredential('')
       setPassword('')
