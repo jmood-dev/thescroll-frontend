@@ -38,7 +38,9 @@ function Post({post, currentUser, hideActions, location}) {
     if (currentUser && post.likes.some(l => l._id == currentUser._id)) {
       setCurrentUserLikes(true)
     }
-    setIsSaved(currentUser.savedPosts.includes(post._id))
+    if (currentUser) {
+      setIsSaved(currentUser.savedPosts.includes(post._id))
+    }
   }, [currentUser])
 
   useEffect(() => {
