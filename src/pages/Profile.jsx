@@ -122,6 +122,10 @@ function Profile({currentUser, setCurrentUser}) {
     }
   }
 
+  function sendMessage() {
+    navigate("/messages/" + user._id)
+  }
+
   useEffect(() => {
     fetchUser()
   }, [])
@@ -151,6 +155,7 @@ function Profile({currentUser, setCurrentUser}) {
               <Dropdown.Item as="button" onClick={() => selectList(list._id, list.hasUser)}>{list.hasUser ? "✔ " : ""}{list.name}</Dropdown.Item>
             ))}
           </DropdownButton>
+          <Button className='mt-2 me-3' variant="secondary" onClick={sendMessage}>Send Message</Button>
         </div>
       )}
       {pinnedPost && pinnedPost.author && (

@@ -18,6 +18,8 @@ import ViewPost from './pages/ViewPost'
 import ListsPage from './pages/Lists'
 import CreateList from './pages/CreateList'
 import EditList from './pages/EditList'
+import MessagesPage from './pages/Messages'
+import MessageThread from './components/MessageThread'
 import { useEffect, useState } from 'react'
 
 
@@ -86,6 +88,10 @@ function App() {
             element={<CreatePost />} />
           <Route path='/post/:id'
             element={<ViewPost currentUser={currentUser} />} />
+          <Route path='/messages'
+            element={<MessagesPage currentUser={currentUser} />} >
+              <Route path='/messages/:id' element={<MessageThread currentUser={currentUser} />} />
+          </Route>
         </Routes>
       </Container>
     </BrowserRouter>
