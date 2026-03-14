@@ -140,8 +140,12 @@ function Profile({currentUser, setCurrentUser}) {
 
   return (
     <div>
-      {user.headerImg && (<Image src={user.headerImg} />)}
-      {user.profileImg && (<Image src={user.profileImg} roundedCircle />)}
+      {user.headerImg && (<Image style={{width: "100%", maxHeight: "200px", marginBottom: "64px"}} src={user.headerImg} />)}
+      {user.profileImg && (
+        <div style={{position: "relative"}}>
+          <Image style={{width: "128px", height: "128px", position: "absolute", border: "3px white solid", left: "16px", bottom: "0px", backgroundColor: "white"}} src={user.profileImg} roundedCircle />
+        </div>
+        )}
       <h1 className="display-4">{user.displayName}</h1>
       <p className='text-secondary'>@{user.username}</p>
       {user.createdAt && (<p>Joined on {new Intl.DateTimeFormat("en-US", { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(user.createdAt))}</p>)}
