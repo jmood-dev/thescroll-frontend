@@ -14,6 +14,8 @@ function Register({setCurrentUser}) {
   const [job, setJob] = useState('')
   const [location, setLocation] = useState('')
   const [link, setLink] = useState('')
+  const [profileImage, setProfileImage] = useState(null)
+  const [headerImage, setHeaderImage] = useState(null)
 
   const navigate = useNavigate()
 
@@ -30,7 +32,19 @@ function Register({setCurrentUser}) {
       }
 
       const API_URL = import.meta.env.VITE_API_URL
-      const res = await axios.post(`${API_URL}/users/signup`, {username, email, password, displayName, bio, job, location, link})
+      
+      const formData = new FormData()
+      formData.append("username", username)
+      formData.append("email", email)
+      formData.append("password", password)
+      formData.append("displayName", displayName)
+      if (bio) formData.append("bio", bio)
+      if (job) formData.append("job", job)
+      if (location) formData.append("location", location)
+      if (link) formData.append("link", link)
+      if (profileImage) formData.append("profileImg", profileImage)
+      if (headerImage) formData.append("headerImg", headerImage)
+      const res = await axios.post(`${API_URL}/users/signup`, formData)
 
       //Naviage to login page
       navigate('/login')
@@ -77,6 +91,15 @@ function Register({setCurrentUser}) {
           <Form.Label>Confirm Password</Form.Label>
           <Form.Control type="password" placeholder="Confirm your password" required
             value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+        </Form.Group>
+
+        <Form.Group controlId="formFile" className="mb-3">
+          <Form.Label>Profile Picture</Form.Label>
+          <Form.Control type="file" onChange={e => setProfileImage(e.target.files[0])} />
+        </Form.Group>
+        <Form.Group controlId="formFile" className="mb-3">
+          <Form.Label>Header Image</Form.Label>
+          <Form.Control type="file" onChange={e => setHeaderImage(e.target.files[0])} />
         </Form.Group>
 
         <Form.Group className="mb-3">
