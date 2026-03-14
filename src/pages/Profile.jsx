@@ -22,7 +22,7 @@ function Profile({currentUser, setCurrentUser}) {
     const res = await axios.get(`${API_URL}/users/${id}`)
     const retrievedUser = res.data.data
     setUser(retrievedUser)
-    if (currentUser.following.includes(retrievedUser._id)) {
+    if (currentUser && currentUser.following.includes(retrievedUser._id)) {
       setIsFollowing(true)
     }
 
@@ -56,6 +56,7 @@ function Profile({currentUser, setCurrentUser}) {
         setIsUserInList(true)
       }
     })
+    console.log("newLists", newLists)
     setLists(newLists)
   }
 
@@ -144,6 +145,17 @@ function Profile({currentUser, setCurrentUser}) {
       {user.profileImg && (
         <div style={{position: "relative"}}>
           <Image style={{width: "128px", height: "128px", position: "absolute", border: "3px white solid", left: "16px", bottom: "0px", backgroundColor: "white"}} src={user.profileImg} roundedCircle />
+          {user && currentUser && user._id != currentUser._id && (
+            <div style={{bottom: "16px", right: "0px", position: "absolute"}}>
+              <Button style={{display: "inline-block"}} className='mt-2 me-3' variant={isFollowing ? "primary" : "secondary"} onClick={follow}>{isFollowing ? "Following" : "Follow"}</Button>
+              <DropdownButton style={{display: "inline-block", top: "4px"}}  className='mt-2 me-3' variant={isUserInList ? "primary" : "secondary"} id="dropdown-item-button" title="Choose Lists...">
+                {lists.map(list => (
+                  <Dropdown.Item as="button" onClick={() => selectList(list._id, list.hasUser)}>{list.hasUser ? "✔ " : ""}{list.name}</Dropdown.Item>
+                ))}
+              </DropdownButton>
+              <Button style={{display: "inline-block"}} className='mt-2 me-3' variant="secondary" onClick={sendMessage}>Send Message</Button>
+            </div>
+          )}
         </div>
         )}
       <h1 className="display-4">{user.displayName}</h1>
@@ -155,7 +167,8 @@ function Profile({currentUser, setCurrentUser}) {
       {user.job && (<p>Job: {user.job}</p>)}
       {user.location && (<p>Location: {user.location}</p>)}
       {user.link && (<a style={{display: "block"}} target="_blank" href={user.link}>{user.link}</a>)}
-      {user && currentUser && user._id != currentUser._id ? (
+      {user && currentUser && user._id != currentUser._id ? 
+        !user.profileImg && (
         <div>
           <Button className='mt-2 me-3' variant={isFollowing ? "primary" : "secondary"} onClick={follow}>{isFollowing ? "Following" : "Follow"}</Button>
           <DropdownButton className='mt-2 me-3' variant={isUserInList ? "primary" : "secondary"} id="dropdown-item-button" title="Choose Lists...">
