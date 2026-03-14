@@ -11,6 +11,7 @@ import LoginPage from './pages/Login'
 import RegisterPage from './pages/Register'
 import UsersPage from './pages/Users'
 import ProfilePage from './pages/Profile'
+import EditProfile from './pages/EditProfile'
 import AccountPage from './pages/Account'
 import Feed from './pages/Feed'
 import CreatePost from './pages/CreatePost'
@@ -82,6 +83,8 @@ function App() {
             element={<EditList />} />
           <Route path='/profile/:id'
             element={<ProfilePage currentUser={currentUser} setCurrentUser={setCurrentUser} />} />
+          <Route path='/editprofile'
+            element={<EditProfile currentUser={currentUser} setCurrentUser={setCurrentUser} />} />
           <Route path='/account' 
             element={<AccountPage setCurrentUser={setCurrentUser} currentUser={currentUser} />} />
           <Route path='/createpost'

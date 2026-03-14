@@ -126,6 +126,10 @@ function Profile({currentUser, setCurrentUser}) {
     navigate("/messages/" + user._id)
   }
 
+  function edit() {
+    navigate("/editprofile")
+  }
+
   useEffect(() => {
     fetchUser()
   }, [])
@@ -146,8 +150,8 @@ function Profile({currentUser, setCurrentUser}) {
       {user.bio && (<p>Bio: {user.bio}</p>)}
       {user.job && (<p>Job: {user.job}</p>)}
       {user.location && (<p>Location: {user.location}</p>)}
-      {user.link && (<a target="_blank" href={user.link}>{user.link}</a>)}
-      {user && currentUser && user._id != currentUser._id && (
+      {user.link && (<a style={{display: "block"}} target="_blank" href={user.link}>{user.link}</a>)}
+      {user && currentUser && user._id != currentUser._id ? (
         <div>
           <Button className='mt-2 me-3' variant={isFollowing ? "primary" : "secondary"} onClick={follow}>{isFollowing ? "Following" : "Follow"}</Button>
           <DropdownButton className='mt-2 me-3' variant={isUserInList ? "primary" : "secondary"} id="dropdown-item-button" title="Choose Lists...">
@@ -157,6 +161,8 @@ function Profile({currentUser, setCurrentUser}) {
           </DropdownButton>
           <Button className='mt-2 me-3' variant="secondary" onClick={sendMessage}>Send Message</Button>
         </div>
+      ) : (
+        <Button className='mt-2 me-3' variant="warning" onClick={edit}>Edit</Button>
       )}
       {pinnedPost && pinnedPost.author && (
         <div>
