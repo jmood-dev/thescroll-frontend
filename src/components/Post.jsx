@@ -133,7 +133,7 @@ function Post({post, currentUser, hideActions, location}) {
           <Card.Header as="h5" onClick={navigateToPost}>
             <User user={author} />
             <span style={{color: "grey", fontSize: "1rem"}}>
-              {" • " + new Intl.DateTimeFormat("en-US", { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date(post.updatedAt))}
+              {" • " + new Intl.DateTimeFormat("en-US", { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date(post.createdAt))}
             </span>
           </Card.Header>
           <Card.Body>
