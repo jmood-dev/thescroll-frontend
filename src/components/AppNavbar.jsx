@@ -31,7 +31,7 @@ function AppNavbar({ currentUser, setCurrentUser }) {
               height="30"
               className="d-inline-block align-top"
             />{' '}
-            SocialConnect</Navbar.Brand>
+            TheScroll</Navbar.Brand>
         <Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav className="me-auto">
