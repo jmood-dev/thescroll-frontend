@@ -122,6 +122,10 @@ function Post({post, currentUser, hideActions, location}) {
     }
   }
 
+  function editPost() {
+    navigate("/editpost/" + post._id)
+  }
+
   return (
     <>
       {!isHidden && (
@@ -138,11 +142,6 @@ function Post({post, currentUser, hideActions, location}) {
                 {post.text}
               </Card.Text>
             )}
-            {sharedPost && (
-              <Card.Body>
-                <Post post={sharedPost} currentUser={currentUser} />
-              </Card.Body>
-            )}
             {post.images && post.images.length > 0 && (<div style={{marginBottom: "1%"}}>
               <Image style={{maxWidth: "49%"}} src={post.images[0]} />
               <div style={{display: "inline-block", marginLeft: "1%"}}></div>
@@ -153,16 +152,24 @@ function Post({post, currentUser, hideActions, location}) {
               <div style={{display: "inline-block", marginLeft: "1%"}}></div>
               {post.images.length > 3 && (<Image style={{maxWidth: "49%"}} src={post.images[3]} />)}
             </div>)}
+            {sharedPost && (
+              <Card.Body>
+                <Post post={sharedPost} currentUser={currentUser} />
+              </Card.Body>
+            )}
             {!hideActions && (
               <>
                 <Button variant="secondary me-2" onClick={startComment}>💬 ({post.commentCount})</Button>
                 <Button variant="secondary me-2" onClick={startShare}>🔁 ({post.shareCount})</Button>
                 <Button variant={currentUserLikes ? "primary me-2" : "secondary me-2"} onClick={likePost}>👍 ({numLikes})</Button>
                 <Button disabled variant="light me-2">👁️ ({post.viewCount})</Button>
-                {author._id == currentUser._id && (
-                  <Button variant="danger me-2" onClick={startDelete}>🗑️</Button>
-                )}
                 <Button variant={isSaved ? "primary me-2" : "secondary me-2"} onClick={savePost}>💾</Button>
+                {author._id == currentUser._id && (
+                  <>
+                    <Button variant="warning me-2" onClick={editPost}>🖋️</Button>
+                    <Button variant="danger me-2" onClick={startDelete}>🗑️</Button>
+                  </>
+                )}
               </>
             )}
             <ListGroup variant="flush">

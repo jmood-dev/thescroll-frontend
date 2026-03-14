@@ -16,6 +16,7 @@ import AccountPage from './pages/Account'
 import Feed from './pages/Feed'
 import CreatePost from './pages/CreatePost'
 import ViewPost from './pages/ViewPost'
+import EditPost from './pages/EditPost'
 import ListsPage from './pages/Lists'
 import CreateList from './pages/CreateList'
 import EditList from './pages/EditList'
@@ -91,6 +92,8 @@ function App() {
             element={<CreatePost />} />
           <Route path='/post/:id'
             element={<ViewPost currentUser={currentUser} />} />
+          <Route path='/editpost/:id'
+            element={<EditPost currentUser={currentUser} />} />
           <Route path='/messages'
             element={<MessagesPage currentUser={currentUser} />} >
               <Route path='/messages/:id' element={<MessageThread currentUser={currentUser} />} />
