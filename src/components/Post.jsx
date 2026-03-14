@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { useEffect, useRef, useState } from 'react';
-import { Button, Card, ListGroup } from 'react-bootstrap';
+import { Button, Card, Image, ListGroup } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
 import { useOnScreen } from '../hooks/useOnScreen';
 import User from './User';
@@ -126,6 +126,9 @@ function Post({post, currentUser, hideActions, location}) {
         <Card className="mt-2" ref={elementRef}>
           <Card.Header as="h5" onClick={navigateToPost}>
             <User user={author} />
+            <span style={{color: "grey", fontSize: "1rem"}}>
+              {" • " + new Intl.DateTimeFormat("en-US", { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date(post.updatedAt))}
+            </span>
           </Card.Header>
           <Card.Body>
             {post.text && (
@@ -138,6 +141,16 @@ function Post({post, currentUser, hideActions, location}) {
                 <Post post={sharedPost} currentUser={currentUser} />
               </Card.Body>
             )}
+            {post.images && post.images.length > 0 && (<div style={{marginBottom: "1%"}}>
+              <Image style={{maxWidth: "49%"}} src={post.images[0]} />
+              <div style={{display: "inline-block", marginLeft: "1%"}}></div>
+              {post.images.length > 1 && (<Image style={{maxWidth: "49%"}} src={post.images[1]} />)}
+            </div>)}
+            {post.images && post.images.length > 2 && (<div style={{marginBottom: "1%"}}>
+              <Image style={{maxWidth: "49%"}} src={post.images[2]} />
+              <div style={{display: "inline-block", marginLeft: "1%"}}></div>
+              {post.images.length > 3 && (<Image style={{maxWidth: "49%"}} src={post.images[3]} />)}
+            </div>)}
             {!hideActions && (
               <>
                 <Button variant="secondary me-2" onClick={startComment}>💬 ({post.commentCount})</Button>
